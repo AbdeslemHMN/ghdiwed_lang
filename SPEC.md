@@ -1,7 +1,7 @@
 # `ghdiwd` Language Specification
 
 **Version:** 1.0  
-**File Extension:** `.ghad`
+**File Extension:** `.ghdiwd`
 
 `ghdiwd` is a small, dynamically typed, imperative programming language inspired by Rayan's catchphrase `"ghad"`.
 

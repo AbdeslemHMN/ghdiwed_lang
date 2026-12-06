@@ -1,0 +1,128 @@
+// ============================================================
+// ghdiwd Complex Example: Cooperative Task Scheduler
+// Exercises:
+//   - Round-robin scheduling across 3 tasks (A, B, C)
+//   - Dynamic types, arithmetic, comparisons, && / || / !
+//   - Nested dir_ghad loops & ghad? / wela / khlas blocks
+//   - Dead-block (deadlock) detection, recovery, and les creux
+// ============================================================
+ya rayan
+  ghdiwd "=== GHDIWD TASK SCHEDULER ==="
+
+  // Remaining work units for 3 scheduled tasks
+  rayan rem_a ghad 4
+  rayan rem_b ghad 3
+  rayan rem_c ghad 2
+
+  // Resource / block state for each task
+  rayan blocked_a ghad false
+  rayan blocked_b ghad false
+  rayan blocked_c ghad false
+
+  // Scheduler metrics & limits
+  rayan tick ghad 1
+  rayan max_ticks ghad 20
+  rayan dead_blocks ghad 0
+  rayan completed ghad 0
+  rayan running ghad true
+
+  // Explicit unreachable dead-block test (never executes)
+  ghad? false && (rem_a > 0)
+    ghdiwd "ERROR: Dead block should never run!"
+    les creux
+  wela
+    les creux
+  khlas
+
+  // Main scheduler loop
+  dir_ghad running && tick <= max_ticks
+    rayan progress ghad false
+
+    // Inject a simulated mutual deadlock on tick 3:
+    // Task A waits on B's lock, Task B waits on A's lock
+    ghad? tick == 3 && rem_a > 0 && rem_b > 0
+      rayan blocked_a ghad true
+      rayan blocked_b ghad true
+      ghdiwd "[Tick 3] Lock contention: Task A <-> Task B mutually blocked"
+    khlas
+
+    // --- Schedule Task A (High Priority, quantum = 1) ---
+    ghad? rem_a > 0 && !blocked_a
+      rayan rem_a ghad rem_a - 1
+      rayan progress ghad true
+      ghdiwd "  [RUN] Task A (Compiler) -> remaining:"
+      ghdiwd rem_a
+      ghad? rem_a == 0
+        rayan completed ghad completed + 1
+        ghdiwd "  [DONE] Task A finished!"
+      khlas
+    wela
+      // Idle slot for Task A
+      les creux
+    khlas
+
+    // --- Schedule Task B (Medium Priority, quantum = 1) ---
+    ghad? rem_b > 0 && !blocked_b
+      rayan rem_b ghad rem_b - 1
+      rayan progress ghad true
+      ghdiwd "  [RUN] Task B (Network)  -> remaining:"
+      ghdiwd rem_b
+      ghad? rem_b == 0
+        rayan completed ghad completed + 1
+        ghdiwd "  [DONE] Task B finished!"
+      khlas
+    wela
+      // Idle slot for Task B
+      les creux
+    khlas
+
+    // --- Schedule Task C (Low Priority, runs on odd ticks or when others idle) ---
+    ghad? rem_c > 0 && !blocked_c && (tick % 2 == 1 || !progress)
+      rayan rem_c ghad rem_c - 1
+      rayan progress ghad true
+      ghdiwd "  [RUN] Task C (Logger)   -> remaining:"
+      ghdiwd rem_c
+      ghad? rem_c == 0
+        rayan completed ghad completed + 1
+        ghdiwd "  [DONE] Task C finished!"
+      khlas
+    wela
+      les creux
+    khlas
+
+    // --- Dead-Block Detection & Recovery ---
+    rayan has_pending ghad (rem_a > 0) || (rem_b > 0) || (rem_c > 0)
+    ghad? !progress && has_pending
+      rayan dead_blocks ghad dead_blocks + 1
+      ghdiwd "  [DEAD BLOCK DETECTED] Zero progress with pending tasks!"
+
+      // Recovery: preemptively release locks to break the cycle
+      ghad? blocked_a && blocked_b
+        rayan blocked_a ghad false
+        rayan blocked_b ghad false
+        ghdiwd "  [RECOVERY] Preempted locks on Task A & Task B"
+      wela
+        rayan blocked_a ghad false
+        rayan blocked_b ghad false
+        rayan blocked_c ghad false
+        ghdiwd "  [RECOVERY] Force-unblocked all tasks"
+      khlas
+    khlas
+
+    // Check if all tasks are complete
+    ghad? rem_a == 0 && rem_b == 0 && rem_c == 0
+      rayan running ghad false
+    wela
+      rayan tick ghad tick + 1
+    khlas
+  khlas
+
+  ghdiwd "=== SCHEDULER SUMMARY ==="
+  ghdiwd "Status: " + "ALL TASKS COMPLETED"
+  ghdiwd "Total ticks:"
+  ghdiwd tick
+  ghdiwd "Tasks completed:"
+  ghdiwd completed
+  ghdiwd "Dead blocks resolved:"
+  ghdiwd dead_blocks
+khlas ghdiwd

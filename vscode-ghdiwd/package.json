@@ -1,0 +1,35 @@
+{
+  "name": "vscode-ghdiwd",
+  "displayName": "ghdiwd Language Support",
+  "description": "Syntax highlighting and language configuration for the ghdiwd programming language.",
+  "version": "0.1.0",
+  "publisher": "ghdiwd",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "ghdiwd",
+        "aliases": [
+          "ghdiwd",
+          "GHDIWD"
+        ],
+        "extensions": [
+          ".ghdiwd"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "ghdiwd",
+        "scopeName": "source.ghdiwd",
+        "path": "./syntaxes/ghdiwd.tmLanguage.json"
+      }
+    ]
+  }
+}

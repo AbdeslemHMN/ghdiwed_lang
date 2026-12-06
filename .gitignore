@@ -1,0 +1,23 @@
+# Python artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+.pytest_cache/
+
+# Compiled outputs & temp files
+out.c
+hello_bin
+*.exe
+*.out
+*.o
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,20 @@
+// FizzBuzz from 1 to 100
+ya rayan
+  rayan n ghad 1
+  dir_ghad n <= 100
+    ghad? n % 15 == 0
+      ghdiwd "FizzBuzz"
+    wela
+      ghad? n % 3 == 0
+        ghdiwd "Fizz"
+      wela
+        ghad? n % 5 == 0
+          ghdiwd "Buzz"
+        wela
+          ghdiwd n
+        khlas
+      khlas
+    khlas
+    rayan n ghad n + 1
+  khlas
+khlas ghdiwd

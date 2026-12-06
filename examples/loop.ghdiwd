@@ -1,0 +1,8 @@
+// Print numbers 1 through 5
+ya rayan
+  rayan i ghad 1
+  dir_ghad i <= 5
+    ghdiwd i
+    rayan i ghad i + 1
+  khlas
+khlas ghdiwd

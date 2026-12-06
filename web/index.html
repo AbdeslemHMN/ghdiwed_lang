@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ghdiwd Playground</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <div class="brand">
+        <span class="brand-logo">gh</span>
+        <span class="brand-name">ghdiwd</span>
+        <span class="brand-tag">Playground</span>
+      </div>
+      <span id="status-pill" class="status-pill status-loading">Loading Pyodide...</span>
+    </div>
+
+    <div class="topbar-controls">
+      <label class="select-wrap" aria-label="Choose example program">
+        <select id="example-select">
+          <option value="hello">Hello World</option>
+          <option value="loop">Counting Loop (1–5)</option>
+          <option value="fizzbuzz">FizzBuzz (1–100)</option>
+        </select>
+      </label>
+
+      <button id="run-btn" class="btn btn-primary" disabled title="Run program (Ctrl+Enter)">
+        ▶ Run
+      </button>
+
+      <button id="stop-btn" class="btn btn-danger" disabled title="Stop execution and reset worker">
+        ■ Stop
+      </button>
+
+      <label class="toggle-btn" title="Enable celebratory Rayan banner & dramatic errors">
+        <input type="checkbox" id="rayan-toggle" />
+        <span>★ Rayan Mode</span>
+      </label>
+
+      <button id="share-btn" class="btn btn-secondary" title="Copy shareable link with current code">
+        🔗 Share
+      </button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- Left Pane: Code Editor -->
+    <section class="pane editor-pane">
+      <div class="pane-header">
+        <span class="pane-title">main.ghdiwd</span>
+        <span id="cursor-pos" class="pane-meta">Ln 1, Col 1</span>
+      </div>
+      <div class="editor-container">
+        <div id="line-numbers" class="line-numbers" aria-hidden="true">1</div>
+        <div class="editor-stack">
+          <pre id="highlight-layer" class="highlight-layer" aria-hidden="true"><code id="highlight-code"></code></pre>
+          <textarea
+            id="code-editor"
+            class="code-editor"
+            spellcheck="false"
+            autocomplete="off"
+            autocorrect="off"
+            autocapitalize="off"
+            aria-label="ghdiwd source code editor"
+          ></textarea>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right Pane: Output & Generated C -->
+    <section class="pane output-pane">
+      <div class="pane-header tab-header">
+        <div class="tabs" role="tablist">
+          <button class="tab active" data-tab="output" role="tab" aria-selected="true">Output</button>
+          <button class="tab" data-tab="c-code" role="tab" aria-selected="false">Generated C</button>
+        </div>
+        <div class="pane-actions">
+          <span id="exec-time" class="pane-meta"></span>
+          <button id="copy-c-btn" class="btn btn-ghost hidden" title="Copy generated C code">Copy C</button>
+          <button id="clear-btn" class="btn btn-ghost" title="Clear output">Clear</button>
+        </div>
+      </div>
+
+      <div id="tab-output" class="tab-panel active" role="tabpanel">
+        <pre id="terminal-output" class="terminal-output"><span class="muted">Press ▶ Run (or Ctrl+Enter) to execute your ghdiwd program.</span></pre>
+      </div>
+
+      <div id="tab-c-code" class="tab-panel" role="tabpanel">
+        <pre id="c-output" class="terminal-output c-output"><span class="muted">Run a program to inspect the generated C99 code.</span></pre>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="./app.js?v=2"></script>
+</body>
+</html>
